@@ -180,6 +180,7 @@ String result = client.sayHello("World");
 - CXF Docs (reference): https://cxf.apache.org/docs/
 
 ## 🧰 Troubleshooting
+- `module not found: tools.jackson.databind`: rebuild/install the corrected `GuicedEE/services/Apache/CXF/apache-cxf` wrapper before building web-services. Older wrapper descriptors declared an unused Jackson requirement. The SOAP integration requires no Jackson or JSON representation dependency; applications needing JSON should opt into that integration separately.
 - 404 on `?wsdl`: ensure the binding and address match and that the service is published before requests arrive.
 - 415/Content‑Type errors: verify SOAPAction headers and that you’re using SOAP 1.1 vs 1.2 consistently across client/server.
 - Interceptor ordering: logging/security interceptors should be added before `create()`.
