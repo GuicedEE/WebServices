@@ -18,8 +18,8 @@ This README shows—end‑to‑end—how to create, configure, and expose a SOAP
 ## 📦 Install (Maven)
 ```
 <dependency>
-  <groupId>com.guicedee</groupId>
-  <artifactId>guiced-webservices</artifactId>
+  <groupId>guiced.net</groupId>
+  <artifactId>web-services</artifactId>
 </dependency>
 
 <!-- If you generate from WSDL, add CXF codegen plugin in your host app -->
