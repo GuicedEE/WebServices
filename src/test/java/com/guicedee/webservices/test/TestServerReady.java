@@ -8,15 +8,15 @@ import java.net.URI;
  */
 public final class TestServerReady {
 
-    private TestServerReady() {
-    }
+    private TestServerReady() {}
 
     public static void waitForServer(int port, long timeoutMs) {
         long deadline = System.currentTimeMillis() + timeoutMs;
         System.out.println("Waiting for server on port " + port + " (timeout " + timeoutMs + "ms)...");
         while (System.currentTimeMillis() < deadline) {
             try {
-                HttpURLConnection conn = (HttpURLConnection) URI.create("http://127.0.0.1:" + port + "/").toURL().openConnection();
+                HttpURLConnection conn = (HttpURLConnection)
+                        URI.create("http://127.0.0.1:" + port + "/").toURL().openConnection();
                 conn.setConnectTimeout(200);
                 conn.setReadTimeout(200);
                 conn.setRequestMethod("GET");
@@ -40,4 +40,3 @@ public final class TestServerReady {
         waitForServer(8080, 10_000);
     }
 }
-

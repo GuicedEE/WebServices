@@ -15,4 +15,3 @@ public interface HelloService {
     @WebResult(name = "greeting")
     String sayHello(@WebParam(name = "name") String name);
 }
-

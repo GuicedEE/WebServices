@@ -80,7 +80,8 @@ public class WebServicePostStartup implements IGuicePostStartup<WebServicePostSt
         for (Class<?> endpointClass : WSContext.getRegisteredEndpoints()) {
             WebService annotation = endpointClass.getAnnotation(WebService.class);
             if (annotation == null) {
-                log.warn("Manually registered class {} does not have @WebService annotation, skipping",
+                log.warn(
+                        "Manually registered class {} does not have @WebService annotation, skipping",
                         endpointClass.getName());
                 continue;
             }
@@ -88,8 +89,10 @@ public class WebServicePostStartup implements IGuicePostStartup<WebServicePostSt
             try {
                 publishedCount += publishEndpoint(bus, endpointClass, annotation);
             } catch (Exception e) {
-                log.error("Failed to publish manually registered web service for: {}",
-                        endpointClass.getCanonicalName(), e);
+                log.error(
+                        "Failed to publish manually registered web service for: {}",
+                        endpointClass.getCanonicalName(),
+                        e);
             }
         }
 
@@ -98,9 +101,8 @@ public class WebServicePostStartup implements IGuicePostStartup<WebServicePostSt
 
     private int publishEndpoint(Bus bus, Class<?> endpointClass, WebService annotation) {
         Object instance = IGuiceContext.get(endpointClass);
-        String servicePath = annotation.name().isEmpty()
-                ? "/" + endpointClass.getSimpleName()
-                : "/" + annotation.name();
+        String servicePath =
+                annotation.name().isEmpty() ? "/" + endpointClass.getSimpleName() : "/" + annotation.name();
 
         String fullPath = WSContext.cleanPath(WSContext.baseWSUrl) + servicePath.replaceFirst("^/", "");
         fullPath = fullPath.replace("//", "/");

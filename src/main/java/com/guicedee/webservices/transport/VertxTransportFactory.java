@@ -26,9 +26,7 @@ public class VertxTransportFactory extends AbstractTransportFactory implements D
 
     public static final String TRANSPORT_ID = "http://cxf.apache.org/transports/vertx";
 
-    private static final Set<String> URI_PREFIXES = Set.of(
-            "http://", "https://", "vertx://", "/"
-    );
+    private static final Set<String> URI_PREFIXES = Set.of("http://", "https://", "vertx://", "/");
 
     private final Map<String, VertxDestination> destinations = new ConcurrentHashMap<>();
 

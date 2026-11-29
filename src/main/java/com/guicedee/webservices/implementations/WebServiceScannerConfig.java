@@ -14,4 +14,3 @@ public class WebServiceScannerConfig implements IGuiceConfigurator<WebServiceSca
         return config;
     }
 }
-

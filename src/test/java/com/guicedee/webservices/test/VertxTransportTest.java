@@ -62,8 +62,7 @@ public class VertxTransportTest {
     @Test
     void testTransportFactoryReturnsNullForUnknownAddress() {
         VertxTransportFactory factory = new VertxTransportFactory();
-        assertNull(factory.getDestinationForAddress("/no/such/path"),
-                "Should return null for unknown address");
+        assertNull(factory.getDestinationForAddress("/no/such/path"), "Should return null for unknown address");
     }
 
     @Test
@@ -84,4 +83,3 @@ public class VertxTransportTest {
         WSContext.setTransportFactory(null);
     }
 }
-

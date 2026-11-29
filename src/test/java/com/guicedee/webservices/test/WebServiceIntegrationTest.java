@@ -75,19 +75,19 @@ public class WebServiceIntegrationTest {
             factory2.create();
             System.out.println("Published CalculatorService");
 
-            System.out.println("Destinations after manual publish: " + vtf.getDestinations().keySet());
+            System.out.println("Destinations after manual publish: "
+                    + vtf.getDestinations().keySet());
         } catch (Exception e) {
             System.out.println("Manual publish failed: " + e.getClass().getName() + ": " + e.getMessage());
             e.printStackTrace(System.out);
             if (e.getCause() != null) {
-                System.out.println("Root cause: " + e.getCause().getClass().getName() + ": " + e.getCause().getMessage());
+                System.out.println("Root cause: " + e.getCause().getClass().getName() + ": "
+                        + e.getCause().getMessage());
                 e.getCause().printStackTrace(System.out);
             }
         }
 
-        client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(5))
-                .build();
+        client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     }
 
     @AfterAll
@@ -100,7 +100,8 @@ public class WebServiceIntegrationTest {
     @Test
     @Order(1)
     void testHelloServiceWsdlIsAccessible() throws Exception {
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .GET()
                         .uri(new URI("http://localhost:8080/WebServices/HelloServiceImpl?wsdl"))
                         .timeout(Duration.ofSeconds(5))
@@ -108,16 +109,19 @@ public class WebServiceIntegrationTest {
                 HttpResponse.BodyHandlers.ofString());
 
         System.out.println("HelloService WSDL status: " + response.statusCode());
-        System.out.println("HelloService WSDL body (first 500): " + response.body().substring(0, Math.min(500, response.body().length())));
+        System.out.println("HelloService WSDL body (first 500): "
+                + response.body().substring(0, Math.min(500, response.body().length())));
         assertEquals(200, response.statusCode());
-        assertTrue(response.body().contains("definitions") || response.body().contains("wsdl"),
+        assertTrue(
+                response.body().contains("definitions") || response.body().contains("wsdl"),
                 "Response should contain WSDL content");
     }
 
     @Test
     @Order(2)
     void testCalculatorServiceWsdlIsAccessible() throws Exception {
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .GET()
                         .uri(new URI("http://localhost:8080/WebServices/CalculatorService?wsdl"))
                         .timeout(Duration.ofSeconds(5))
@@ -126,7 +130,8 @@ public class WebServiceIntegrationTest {
 
         System.out.println("CalculatorService WSDL status: " + response.statusCode());
         assertEquals(200, response.statusCode());
-        assertTrue(response.body().contains("definitions") || response.body().contains("wsdl"),
+        assertTrue(
+                response.body().contains("definitions") || response.body().contains("wsdl"),
                 "Response should contain WSDL content");
     }
 
@@ -147,7 +152,8 @@ public class WebServiceIntegrationTest {
                 </soapenv:Envelope>
                 """;
 
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .POST(HttpRequest.BodyPublishers.ofString(soapEnvelope))
                         .uri(new URI("http://localhost:8080/WebServices/HelloServiceImpl"))
                         .header("Content-Type", "text/xml; charset=utf-8")
@@ -177,7 +183,8 @@ public class WebServiceIntegrationTest {
                 </soapenv:Envelope>
                 """;
 
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .POST(HttpRequest.BodyPublishers.ofString(soapEnvelope))
                         .uri(new URI("http://localhost:8080/WebServices/CalculatorService"))
                         .header("Content-Type", "text/xml; charset=utf-8")
@@ -207,7 +214,8 @@ public class WebServiceIntegrationTest {
                 </soapenv:Envelope>
                 """;
 
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .POST(HttpRequest.BodyPublishers.ofString(soapEnvelope))
                         .uri(new URI("http://localhost:8080/WebServices/CalculatorService"))
                         .header("Content-Type", "text/xml; charset=utf-8")
@@ -237,7 +245,8 @@ public class WebServiceIntegrationTest {
                 </soapenv:Envelope>
                 """;
 
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .POST(HttpRequest.BodyPublishers.ofString(soapEnvelope))
                         .uri(new URI("http://localhost:8080/WebServices/CalculatorService"))
                         .header("Content-Type", "text/xml; charset=utf-8")
@@ -266,7 +275,8 @@ public class WebServiceIntegrationTest {
                 </soapenv:Envelope>
                 """;
 
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .POST(HttpRequest.BodyPublishers.ofString(soapEnvelope))
                         .uri(new URI("http://localhost:8080/WebServices/CalculatorService"))
                         .header("Content-Type", "text/xml; charset=utf-8")
@@ -287,7 +297,8 @@ public class WebServiceIntegrationTest {
     void testInvalidSoapEnvelopeReturns500() throws Exception {
         String badSoap = "<not-valid-soap/>";
 
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .POST(HttpRequest.BodyPublishers.ofString(badSoap))
                         .uri(new URI("http://localhost:8080/WebServices/HelloServiceImpl"))
                         .header("Content-Type", "text/xml; charset=utf-8")
@@ -297,14 +308,16 @@ public class WebServiceIntegrationTest {
 
         System.out.println("Invalid SOAP response: " + response.statusCode() + " - " + response.body());
         // CXF should return a SOAP fault (500) for invalid requests
-        assertTrue(response.statusCode() == 400 || response.statusCode() == 500,
+        assertTrue(
+                response.statusCode() == 400 || response.statusCode() == 500,
                 "Invalid SOAP should return 400 or 500, got: " + response.statusCode());
     }
 
     @Test
     @Order(9)
     void testNonExistentServiceReturns404() throws Exception {
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .GET()
                         .uri(new URI("http://localhost:8080/WebServices/NoSuchService?wsdl"))
                         .timeout(Duration.ofSeconds(5))
@@ -313,8 +326,7 @@ public class WebServiceIntegrationTest {
 
         System.out.println("Non-existent service response: " + response.statusCode());
         // Should not return 200 with valid WSDL
-        assertNotEquals(200, response.statusCode(),
-                "Non-existent service should not return 200");
+        assertNotEquals(200, response.statusCode(), "Non-existent service should not return 200");
     }
 
     @Test
@@ -332,7 +344,8 @@ public class WebServiceIntegrationTest {
                 </soapenv:Envelope>
                 """;
 
-        HttpResponse<String> response = client.send(HttpRequest.newBuilder()
+        HttpResponse<String> response = client.send(
+                HttpRequest.newBuilder()
                         .POST(HttpRequest.BodyPublishers.ofString(soapEnvelope))
                         .uri(new URI("http://localhost:8080/WebServices/HelloServiceImpl"))
                         .header("Content-Type", "text/xml; charset=utf-8")
@@ -346,4 +359,3 @@ public class WebServiceIntegrationTest {
         assertTrue(response.body().contains("Hello"), "Response should still contain 'Hello'");
     }
 }
-

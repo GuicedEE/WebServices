@@ -44,4 +44,3 @@ public class WSContextTest {
         WSContext.getRegisteredEndpoints().remove(HelloServiceImpl.class);
     }
 }
-

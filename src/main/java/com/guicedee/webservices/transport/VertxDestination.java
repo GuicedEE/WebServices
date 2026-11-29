@@ -68,8 +68,10 @@ public class VertxDestination extends AbstractDestination {
 
             // Copy HTTP headers into protocol headers
             Map<String, List<String>> headers = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-            ctx.request().headers().forEach(entry ->
-                    headers.computeIfAbsent(entry.getKey(), k -> new java.util.ArrayList<>()).add(entry.getValue()));
+            ctx.request()
+                    .headers()
+                    .forEach(entry -> headers.computeIfAbsent(entry.getKey(), k -> new java.util.ArrayList<>())
+                            .add(entry.getValue()));
             inMessage.put(Message.PROTOCOL_HEADERS, headers);
 
             // Set up exchange

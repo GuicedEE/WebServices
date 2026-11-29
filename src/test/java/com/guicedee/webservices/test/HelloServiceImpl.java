@@ -8,7 +8,8 @@ import jakarta.jws.WebService;
 /**
  * Implementation of the HelloService SOAP endpoint.
  */
-@WebService(endpointInterface = "com.guicedee.webservices.test.HelloService",
+@WebService(
+        endpointInterface = "com.guicedee.webservices.test.HelloService",
         serviceName = "HelloService",
         portName = "HelloPort",
         targetNamespace = "http://test.webservices.guicedee.com/hello")
@@ -21,4 +22,3 @@ public class HelloServiceImpl implements HelloService {
         return "Hello " + name;
     }
 }
-

@@ -8,7 +8,8 @@ import jakarta.jws.WebService;
 /**
  * A calculator SOAP service to test multiple operations and parameter binding.
  */
-@WebService(serviceName = "CalculatorService",
+@WebService(
+        serviceName = "CalculatorService",
         portName = "CalculatorPort",
         targetNamespace = "http://test.webservices.guicedee.com/calculator")
 public class CalculatorService {
@@ -37,4 +38,3 @@ public class CalculatorService {
         return "Echo: " + input;
     }
 }
-
