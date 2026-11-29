@@ -1,12 +1,10 @@
 package com.guicedee.webservices.services;
 
-import com.guicedee.client.utils.ClassLoading;
-
 import com.guicedee.client.IGuiceContext;
 import com.guicedee.client.services.lifecycle.IGuicePostStartup;
+import com.guicedee.client.utils.Discovery;
 import com.guicedee.webservices.WSContext;
 import com.guicedee.webservices.transport.VertxTransportFactory;
-import io.github.classgraph.ClassInfo;
 import io.smallrye.mutiny.Uni;
 import jakarta.jws.WebService;
 import lombok.extern.log4j.Log4j2;
@@ -19,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Post-startup hook that discovers @WebService annotated classes via classpath scanning
+ * Post-startup hook that discovers @WebService annotated classes
  * and publishes them as CXF endpoints on the Vert.x web server using a custom
  * Vert.x transport (no servlet dependency).
  * <p>
@@ -59,18 +57,13 @@ public class WebServicePostStartup implements IGuicePostStartup<WebServicePostSt
         // Store the factory in WSContext for the router configurator to access
         WSContext.setTransportFactory(transportFactory);
 
-        // Discover @WebService annotated classes from classpath scan
-        var scanResult = IGuiceContext.instance().getScanResult();
-        var webServiceClasses = scanResult.getClassesWithAnnotation(WebService.class.getCanonicalName());
-
         int publishedCount = 0;
-        for (ClassInfo classInfo : webServiceClasses) {
-            if (classInfo.isInterface() || classInfo.isAbstract()) {
-                log.debug("Skipping interface/abstract class: {}", classInfo.getName());
+        for (Class<?> endpointClass : Discovery.annotatedClasses(WebService.class)) {
+            if (!Discovery.isConcrete(endpointClass)) {
+                log.debug("Skipping interface/abstract class: {}", endpointClass.getName());
                 continue;
             }
 
-            Class<?> endpointClass = ClassLoading.loadClass(classInfo);
             WebService annotation = endpointClass.getAnnotation(WebService.class);
             if (annotation == null) {
                 continue;
