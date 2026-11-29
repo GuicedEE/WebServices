@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Integration tests for SOAP web service endpoints published via CXF on Vert.x.
- * Boots the full GuicedEE context, waits for the server, and issues SOAP requests.
+ * Boots the full Guiced context, waits for the server, and issues SOAP requests.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -28,7 +28,7 @@ public class WebServiceIntegrationTest {
     void setUp() {
         LogUtils.addConsoleLogger(Level.DEBUG);
 
-        System.out.println("Initializing GuicedEE context for WS tests...");
+        System.out.println("Initializing Guiced context for WS tests...");
         // Register test endpoints manually since test module classes may not be found by classpath scan
         com.guicedee.webservices.WSContext.registerEndpoint(HelloServiceImpl.class);
         com.guicedee.webservices.WSContext.registerEndpoint(CalculatorService.class);
@@ -260,7 +260,7 @@ public class WebServiceIntegrationTest {
                    <soapenv:Header/>
                    <soapenv:Body>
                       <calc:echo>
-                         <input>GuicedEE Works</input>
+                         <input>Guiced Works</input>
                       </calc:echo>
                    </soapenv:Body>
                 </soapenv:Envelope>
@@ -277,7 +277,7 @@ public class WebServiceIntegrationTest {
 
         System.out.println("echo SOAP response: " + response.statusCode() + " - " + response.body());
         assertEquals(200, response.statusCode());
-        assertTrue(response.body().contains("Echo: GuicedEE Works"), "Response should contain echoed message");
+        assertTrue(response.body().contains("Echo: Guiced Works"), "Response should contain echoed message");
     }
 
     // --- Error / edge case tests ---

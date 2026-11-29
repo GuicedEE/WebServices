@@ -1,18 +1,18 @@
-# 🧾 GuicedEE Web Services (Apache CXF‑style)
+# 🧾 Guiced Web Services (Apache CXF‑style)
 
 [![JDK](https://img.shields.io/badge/JDK-25%2B-0A7?logo=java)](https://openjdk.org/projects/jdk/25/)
 [![Build](https://img.shields.io/badge/Build-Maven-C71A36?logo=apachemaven)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-GuicedEE Web Services uses the same annotations and configuration model as Apache CXF. You build SOAP services using standard JAX‑WS annotations (`@WebService`, `@WebMethod`, `@WebParam`, `@WebResult`) and configure endpoints, bindings, interceptors, and WS‑Security in the same way you would with CXF.
+Guiced Web Services uses the same annotations and configuration model as Apache CXF. You build SOAP services using standard JAX‑WS annotations (`@WebService`, `@WebMethod`, `@WebParam`, `@WebResult`) and configure endpoints, bindings, interceptors, and WS‑Security in the same way you would with CXF.
 
-This README shows—end‑to‑end—how to create, configure, and expose a SOAP web service in a GuicedEE application.
+This README shows—end‑to‑end—how to create, configure, and expose a SOAP web service in a Guiced application.
 
 ## ✨ Features
 - JAX‑WS (code‑first or WSDL‑first) with Apache CXF conventions
 - Familiar CXF configuration: addresses, bindings (SOAP 1.1/1.2), interceptors, logging, MTOM, WS‑Security (WSS4J)
 - Guice DI friendly: bind implementations and bootstrap endpoints via SPI/lifecycle
-- Works alongside GuicedEE Vert.x Web and REST/OpenAPI modules
+- Works alongside Guiced Vert.x Web and REST/OpenAPI modules
 - JPMS + ServiceLoader discovery for configurators/providers
 
 ## 📦 Install (Maven)
@@ -77,7 +77,7 @@ public class HelloServiceImpl implements HelloService {
 
 2) Bind your implementation with Guice and publish the endpoint during startup. You can publish using JAX‑WS `Endpoint` or CXF’s `JaxWsServerFactoryBean`—both are supported configurations in CXF:
 ```
-// A GuicedEE post‑startup hook
+// A Guiced post‑startup hook
 public final class WebServicesStartup implements com.guicedee.client.IGuicePostStartup {
   @jakarta.inject.Inject HelloServiceImpl hello;
 
@@ -96,7 +96,7 @@ public final class WebServicesStartup implements com.guicedee.client.IGuicePostS
 }
 ```
 
-3) Start your GuicedEE application; the endpoint will be available at the configured address (see Configuration below for base URL/host configuration).
+3) Start your Guiced application; the endpoint will be available at the configured address (see Configuration below for base URL/host configuration).
 
 ## 🧰 WSDL‑first (optional)
 If you start from WSDL, run CXF’s `wsdl2java` (plugin shown in Install). Implement the generated SEI interface in your class and publish as above. Keep the WSDL under `src/main/resources/wsdl/` and consider exposing it under `?wsdl` via CXF settings.
@@ -149,8 +149,8 @@ SOAP 1.2 binding:
 ```
 
 Vertex/HTTP hosting notes:
-- If you host HTTP with GuicedEE Vert.x Web, expose CXF endpoints under the same HTTP server. Use consistent context paths so `/services/*` routes through to CXF.
-- TLS/HTTPS is configured at the Vert.x Web server level (see GuicedEE Web). CXF inherits the transport from the server container.
+- If you host HTTP with Guiced Vert.x Web, expose CXF endpoints under the same HTTP server. Use consistent context paths so `/services/*` routes through to CXF.
+- TLS/HTTPS is configured at the Vert.x Web server level (see Guiced Web). CXF inherits the transport from the server container.
 
 ## ✅ Testing your service
 Manual checks:
@@ -171,7 +171,7 @@ String result = client.sayHello("World");
 
 ## 🧩 JPMS & SPI
 - JPMS‑ready; if you publish SPI/lifecycle hooks, register them via `META-INF/services` and (optionally) `module-info.java` provides entries.
-- Common SPI you may implement in this module: GuicedEE post‑startup to bootstrap endpoints; route/config providers.
+- Common SPI you may implement in this module: Guiced post‑startup to bootstrap endpoints; route/config providers.
 
 ## 📚 Docs & Rules
 - Rules: `RULES.md`
