@@ -21,6 +21,35 @@ public class WSContext {
     private static final Set<Class<?>> registeredEndpoints = new HashSet<>();
     private static VertxTransportFactory transportFactory;
 
+    private static org.apache.cxf.Bus bus;
+
+    /** Records the CXF bus published endpoints run on, so it can be shut down with the context. */
+    public static void setBus(org.apache.cxf.Bus bus) {
+        WSContext.bus = bus;
+    }
+
+    /**
+     * Shuts down the CXF bus and discards every per-context setting: the registered endpoints, the base path
+     * and the transport factory. Called when the injector is destroyed.
+     */
+    public static synchronized void reset() {
+        var closing = bus;
+        bus = null;
+        transportFactory = null;
+        registeredEndpoints.clear();
+        baseWSUrl = "/WebServices";
+        if (closing != null) {
+            try {
+                closing.shutdown(true);
+            } finally {
+                if (org.apache.cxf.BusFactory.getDefaultBus(false) == closing) {
+                    org.apache.cxf.BusFactory.setDefaultBus(null);
+                }
+                org.apache.cxf.BusFactory.clearDefaultBusForAnyThread(closing);
+            }
+        }
+    }
+
     /**
      * Manually register an endpoint implementation class for publishing.
      * If not called, endpoints are discovered automatically via classpath scanning.

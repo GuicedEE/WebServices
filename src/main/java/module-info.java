@@ -18,6 +18,8 @@ module com.guicedee.webservices {
 
     provides IGuiceConfigurator with
             WebServiceScannerConfig;
+    provides com.guicedee.client.services.lifecycle.IGuicePreDestroy with
+            com.guicedee.webservices.services.WebServicePreDestroy;
     provides IGuicePostStartup with
             WebServicePostStartup;
     provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with

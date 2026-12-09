@@ -46,6 +46,7 @@ public class WebServicePostStartup implements IGuicePostStartup<WebServicePostSt
         // Initialize the CXF Bus with Vert.x transport
         Bus bus = BusFactory.newInstance().createBus();
         BusFactory.setDefaultBus(bus);
+        WSContext.setBus(bus);
 
         // Register our Vert.x transport factory
         VertxTransportFactory transportFactory = new VertxTransportFactory();
