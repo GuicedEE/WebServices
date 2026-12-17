@@ -18,7 +18,7 @@ This README shows—end‑to‑end—how to create, configure, and expose a SOAP
 ## 📦 Install (Maven)
 ```
 <dependency>
-  <groupId>guiced.net</groupId>
+  <groupId>com.guicedee</groupId>
   <artifactId>web-services</artifactId>
 </dependency>
 
