@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.guicedee.webservices.test {
     requires com.guicedee.webservices;
     requires java.net.http;
